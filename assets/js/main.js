@@ -68,7 +68,8 @@ var projects = [
       "alt": "minidogclothes",
       "img": "minidog.png",
       //"description": "A dog clothing store website",
-      "description":{ "sr": "Sajt prodavnice odeće za pse", "en": "A dog clothing store website" },
+      "shortdes":{"sr":"Sajt prodavnice odeće za pse", "en":"A dog clothing store website"},
+      "description":{ "sr": "Sajt prodavnice odeće za pse i formom za kontakt sa validacijom unosa na klijentskoj strani (JavaScript).", "en": "A dog clothing store website and a contact form with client-side validation (JavaScript)." },
       "link": "https://hristinasmiljanic.github.io/minidogclothes/",
       "technologies": ["HTML", "CSS", "JavaScript"],
       "isResponsive": true,
@@ -80,7 +81,8 @@ var projects = [
       "alt": "gelatoitalina",
       "img": "gelato.png",
       //"description": "An ice cream shop website",
-      "description": { "sr": "Sajt poslastičarnice sa sladoledom", "en": "An ice cream shop website" },
+      "shortdes":{"sr":"Sajt poslastičarnice sa sladoledom", "en":"An ice cream shop website"},
+      "description": { "sr": "Statički sajt poslastičarnice sa sladoledom", "en": "Static website for an ice cream shop" },
       "link": "https://hristinasmiljanic.github.io/gelatoitaliana/",
       "technologies": ["HTML", "CSS"],
       "isResponsive": true,
@@ -92,9 +94,10 @@ var projects = [
       "alt": "rosella",
       "img": "rosella.png",
       //"description": "An e-commerce website for selling drinks",
-      "description": { "sr": "E-commerce sajt za prodaju pića", "en": "An e-commerce website for selling drinks" },
+      "shortdes":{"sr":"E-commerce sajt za prodaju pića", "en":"E-commerce website for selling drinks"},
+      "description": { "sr": "E-commerce sajt za prodaju pića sa registracijom i prijavom korisnika, validacijom na klijentskoj i serverskoj strani, korpom, kupovinom sa istorijom porudžbina na korisničkom profilu, anketom i admin panelom. Lozinke se čuvaju heširane (password_hash), a upiti prema bazi koriste prepared statements.", "en": "E-commerce website for selling drinks, featuring user registration and login with client-side and server-side validation, a shopping cart, checkout with order history on the user profile, a survey and an admin panel. Passwords are stored hashed (password_hash), and database queries use prepared statements." },
       "link": "https://github.com/hristinasmiljanic",
-      "technologies": ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+      "technologies": ["HTML5", "CSS3", "Bootstrap", "JavaScript", "PHP", "MySQL"],
       "isResponsive": true,
       "year": 2026
   },
@@ -121,6 +124,7 @@ var techs = [
       "name": "PHP",
       "img": "php.png"
   },
+  /*
   {
       "id": 5,
       "name": "Vue",
@@ -130,7 +134,7 @@ var techs = [
       "id": 6,
       "name": "Node.js",
       "img": "node.png"
-  },
+  },*/
   {
       "id": 7,
       "name": "Bootstrap",
@@ -160,11 +164,12 @@ var translations = {
     sort_default: "Podrazumevano", sort_asc: "Godina rastuće", sort_desc: "Godina opadajuće",
     about_title: "O meni",
     about_p1: "Završila sam Visoku ICT školu u Beogradu, smer Internet tehnologije, modul Informacione tehnologije. Ambiciozna sam osoba koja teži ličnom i profesionalnom usavršavanju. Motivisana sam da učim i stičem nova znanja kako bih unapredila svoje veštine.",
-    about_p2: "Imam iskustvo u izradi projekata koji uključuju i frontend i backend tehnologije, uključujući JavaScript, kao i rad sa relacionim bazama podataka i PHP-om.",
+    about_p2: "Imam iskustvo u razvoju projekata koji obuhvataju i frontend i backend tehnologije, uključujući rad sa JavaScript-om, PHP-om i relacionim bazama podataka.",
     email_label: "E-mail: ", cv_btn: "Preuzmi moj CV", rights: "Sva prava zadržana.",
     card_year: "godina", card_visit: "Poseti sajt", card_more: "Vidi više",
     modal_desc: "Opis", modal_langs: "Tehnologije", modal_responsive: "Responzivan", modal_year: "Godina",
-    yes: "Da", no: "Ne", langBtn: "EN", themeAria: "Promeni temu"
+    yes: "Da", no: "Ne", langBtn: "EN", themeAria: "Promeni temu",
+    cv_file: "assets/HristinaSmiljanic_CV_SR.pdf"
   },
   en: {
     nav_home: "Home", nav_projects: "Projects", nav_about: "About",
@@ -172,12 +177,13 @@ var translations = {
     projects_title: "Projects", sort_label: "Sort:",
     sort_default: "Default", sort_asc: "Year Asc", sort_desc: "Year Desc",
     about_title: "About me",
-    about_p1: "A final year student at the ICT College Of Vocational Studies located in Belgrade, Serbia, I am an ambitious individual who constantly strives for personal and professional growth. I am motivated to learn and acquire new knowledge in order to enhance my skills.",
-    about_p2: "I have experience in developing projects at university that involve both frontend and backend technologies including JavaScript, as well as working with relational databases and PHP.",
+    about_p1: "I graduated from the School of Information and Communication Technologies (ICT) in Belgrade, majoring in Internet Technologies, Information Technologies module. I am an ambitious individual who constantly strives for personal and professional growth. I am motivated to learn and acquire new knowledge in order to enhance my skills.",
+    about_p2: "I have experience in developing projects at university that involve both frontend and backend technologies, including JavaScript, as well as working with relational databases and PHP.",
     email_label: "E-mail: ", cv_btn: "Download my resume", rights: "All Rights Reserved.",
     card_year: "year", card_visit: "Visit website", card_more: "See more",
     modal_desc: "Description", modal_langs: "Languages", modal_responsive: "Responsive", modal_year: "Year",
-    yes: "Yes", no: "No", langBtn: "SR", themeAria: "Toggle theme"
+    yes: "Yes", no: "No", langBtn: "SR", themeAria: "Toggle theme",
+    cv_file: "assets/HristinaSmiljanic_CV_EN.pdf"
   }
 }
 
@@ -193,6 +199,7 @@ function applyLanguage() {
   })
   document.querySelector("#langBtn").textContent = t("langBtn")
   document.querySelector("#themeBtn").setAttribute("aria-label", t("themeAria"))
+  document.querySelector("#cvBtn").setAttribute("href", t("cv_file"))
   renderProjects(getSortedProjects())
   renderModals(projects)
 }
@@ -241,7 +248,7 @@ sortDdl.addEventListener("change", () => {
  function renderProjects(projectsArray){
   var html = ""
   projectsArray.forEach((p) => {
-    html += createACard(p.img, p.title, p.description[currentLang], p.link, p.year, p.alt)
+    html += createACard(p.img, p.title, p.shortdes[currentLang], p.link, p.year, p.alt)
   })
   projectsSection.innerHTML = html
 }
@@ -316,7 +323,7 @@ document.querySelector("#modals").innerHTML += html
 }
 
 function createATech(img, alt){
-  html = `<div class="col-lg-3 col-md-4 col-6 d-flex align-items-center justify-content-center" data-aos="zoom-in">
+  html = `<div class="col-lg-4 col-md-4 col-6 d-flex align-items-center justify-content-center" data-aos="zoom-in">
   <img src="assets/img/technologies/${img}" class="img-fluid tech-logo" alt="${alt}">
 </div>`
 
