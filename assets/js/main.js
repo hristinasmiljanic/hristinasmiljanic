@@ -169,7 +169,7 @@ var translations = {
     card_year: "godina", card_visit: "Poseti sajt", card_more: "Vidi više",
     modal_desc: "Opis", modal_langs: "Tehnologije", modal_responsive: "Responzivan", modal_year: "Godina",
     yes: "Da", no: "Ne", langBtn: "EN", themeAria: "Promeni temu",
-    cv_file: "assets/HristinaSmiljanic_CV_SR.pdf"
+    cv_file: "assets/HristinaSmiljanic_CV.pdf"
   },
   en: {
     nav_home: "Home", nav_projects: "Projects", nav_about: "About",
