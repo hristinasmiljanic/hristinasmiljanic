@@ -96,7 +96,7 @@ var projects = [
       //"description": "An e-commerce website for selling drinks",
       "shortdes":{"sr":"E-commerce sajt za prodaju pića", "en":"E-commerce website for selling drinks"},
       "description": { "sr": "E-commerce sajt za prodaju pića sa registracijom i prijavom korisnika, validacijom na klijentskoj i serverskoj strani, korpom, kupovinom sa istorijom porudžbina na korisničkom profilu, anketom i admin panelom. Lozinke se čuvaju heširane (password_hash), a upiti prema bazi koriste prepared statements.", "en": "E-commerce website for selling drinks, featuring user registration and login with client-side and server-side validation, a shopping cart, checkout with order history on the user profile, a survey and an admin panel. Passwords are stored hashed (password_hash), and database queries use prepared statements." },
-      "link": "https://github.com/hristinasmiljanic",
+      "link": "https://github.com/hristinasmiljanic/rosella",
       "technologies": ["HTML5", "CSS3", "Bootstrap", "JavaScript", "PHP", "MySQL"],
       "isResponsive": true,
       "year": 2026
